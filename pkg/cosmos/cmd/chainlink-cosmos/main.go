@@ -60,18 +60,12 @@ func (c *pluginRelayer) NewRelayer(ctx context.Context, config string, keystore,
 
 	var cfg coscfg.TOMLConfig
 	if err := d.Decode(&cfg); err != nil {
-		return nil, fmt.Errorf("failed to decode config toml: %w:\n\t%s", err, config)
+		return nil, fmt.Errorf("failed to decode config toml: %w", err)
 	}
 	cfg.SetDefaults()
 	if err := cfg.ValidateConfig(); err != nil {
 		return nil, fmt.Errorf("config is invalid: %w", err)
 	}
-
-	cfgStr, err := cfg.TOMLString()
-	if err != nil {
-		return nil, fmt.Errorf("failed to serialize config: %w", err)
-	}
-	c.Logger.Infow("Creating relayer", "config", cfgStr)
 
 	rawNodes := make([]map[string]string, 0, len(cfg.Nodes))
 	for _, n := range cfg.Nodes {
@@ -84,13 +78,15 @@ func (c *pluginRelayer) NewRelayer(ctx context.Context, config string, keystore,
 	if cfg.ChainID != nil {
 		chainID = *cfg.ChainID
 	}
+	// Do not log the serialized config: node URLs may carry credentials or API keys.
+	c.Logger.Infow("Creating relayer", "chainID", chainID, "nodes", len(cfg.Nodes))
 	emitter := loop.NewPluginRelayerConfigEmitter(
 		c.Logger,
 		beholder.GetClient().Config.AuthPublicKeyHex,
 		chainID,
 		rawNodes,
 	)
-	err = emitter.Start(ctx)
+	err := emitter.Start(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("failed to start plugin relayer config emitter: %w", err)
 	}

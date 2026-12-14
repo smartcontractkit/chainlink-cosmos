@@ -159,7 +159,7 @@ func (c *chain) getClient(name string) (client.ReaderWriter, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to create client: %w", err)
 	}
-	c.lggr.Debugw("Created client", "name", node.Name, "tendermint-url", node.TendermintURL)
+	c.lggr.Debugw("Created client", "name", node.Name)
 	return client, nil
 }
 
