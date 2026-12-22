@@ -95,13 +95,15 @@ type Chain struct {
 
 func (c *Chain) SetDefaults() {
 	if c.Bech32Prefix == nil {
-		c.Bech32Prefix = &defaultConfigSet.Bech32Prefix
+		v := defaultConfigSet.Bech32Prefix
+		c.Bech32Prefix = &v
 	}
 	if c.BlockRate == nil {
 		c.BlockRate = config.MustNewDuration(defaultConfigSet.BlockRate)
 	}
 	if c.BlocksUntilTxTimeout == nil {
-		c.BlocksUntilTxTimeout = &defaultConfigSet.BlocksUntilTxTimeout
+		v := defaultConfigSet.BlocksUntilTxTimeout
+		c.BlocksUntilTxTimeout = &v
 	}
 	if c.ConfirmPollPeriod == nil {
 		c.ConfirmPollPeriod = config.MustNewDuration(defaultConfigSet.ConfirmPollPeriod)
@@ -111,14 +113,16 @@ func (c *Chain) SetDefaults() {
 		c.FallbackGasPrice = &d
 	}
 	if c.GasToken == nil {
-		c.GasToken = &defaultConfigSet.GasToken
+		v := defaultConfigSet.GasToken
+		c.GasToken = &v
 	}
 	if c.GasLimitMultiplier == nil {
 		d := decimal.NewFromFloat(defaultConfigSet.GasLimitMultiplier)
 		c.GasLimitMultiplier = &d
 	}
 	if c.MaxMsgsPerBatch == nil {
-		c.MaxMsgsPerBatch = &defaultConfigSet.MaxMsgsPerBatch
+		v := defaultConfigSet.MaxMsgsPerBatch
+		c.MaxMsgsPerBatch = &v
 	}
 	if c.OCR2CachePollPeriod == nil {
 		c.OCR2CachePollPeriod = config.MustNewDuration(defaultConfigSet.OCR2CachePollPeriod)
